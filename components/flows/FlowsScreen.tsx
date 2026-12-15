@@ -72,7 +72,8 @@ function GraphControls({ mint, filters, setFilters, flows }: { mint: string; fil
         body: JSON.stringify({ token: mint, wallets: [...(flows.seeds ?? []), ...flows.expanded], solWallets: flows.expanded, days: filters.days, minUsd: filters.minUsd, asset: filters.asset }),
       });
       if (!draft.has(r.data.id)) draft.toggle(r.data);
-      setPin({ busy: false, msg: `Pinned: ${r.data.values.edges} transfers between ${r.data.values.nodes} wallets.`, finding: r.data });
+      const recounted = r.data.values.edges !== flows.view.edges.length ? " Luminol read the transfers again to pin them, so the pinned view can differ from the one on screen." : "";
+      setPin({ busy: false, msg: `Pinned: ${r.data.values.edges} transfers between ${r.data.values.nodes} wallets.${recounted}`, finding: r.data });
     } catch (e) {
       setPin({ busy: false, msg: e instanceof ClientApiError ? e.body.message : "Pinning failed. Try again.", finding: null });
     }

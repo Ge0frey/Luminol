@@ -8,7 +8,7 @@ Checking one token today means moving between an explorer, a holder list, a risk
 
 ![A published case: findings on the left, the saved money graph on the right](docs/case.png)
 
-## Try it in two minutes
+## Demo: try it in two minutes
 1. Open the [finished case](https://luminol.vercel.app/case/home) and select any wallet in the graph to see its trades and signatures.
 2. Paste a token address, for example `7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump`, and open **Flows** to follow the money.
 3. Pin something, open **Draft**, and publish. Your case gets its own link. No wallet or sign-in is needed.
@@ -91,16 +91,21 @@ Tags such as F4 or SC2 in test names and comments are our feature and screen num
 ## Tech stack
 Next.js 16, React 19 and TypeScript · `@coingecko/coingecko-typescript` · Helius API · `@solana/addresses` · `react-force-graph-2d` · Apache ECharts · Vercel hosting, Blob and Runtime Cache · Vitest
 
-## Setup
-You need Node.js 22.12 or later (tested on 22.15.1, Linux) and npm.
+## Prerequisites
+Node.js 22.12 or later in the 22 line, or 24 and up (tested on 22.15.1, Linux), and npm.
 
+## Setup
 ```bash
 npm install
 cp .env.example .env    # then fill it in
-npm run dev             # http://localhost:3000
 ```
+With an empty `.env`, the landing page, the two finished cases and the Method page still open.
 
-For a production build: `npm run build && npm start`.
+## Run
+```bash
+npm run dev             # http://localhost:3000
+npm run build && npm start   # or a production build
+```
 
 ## Environment variables
 | Variable | Required | What it's for | Without it |

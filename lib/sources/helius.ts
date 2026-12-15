@@ -19,6 +19,23 @@ async function pace() {
   if (wait) await new Promise((r) => setTimeout(r, wait));
 }
 
+const TRIES = 4;
+/** Sends a paced call, and sends it again when the connection drops or the per-second limit is reached. */
+async function send(call: () => Promise<Response>): Promise<Response> {
+  for (let attempt = 1; ; attempt++) {
+    await pace();
+    let r: Response | null = null;
+    try {
+      r = await call();
+    } catch {
+      // The error itself can carry the address with the key in it, so it is never passed on.
+      if (attempt >= 2) throw new SourceError("source_failed", "helius", "Helius could not be reached.");
+    }
+    if (r && (r.status !== 429 || attempt === TRIES)) return r;
+    await new Promise((done) => setTimeout(done, attempt * 700));
+  }
+}
+
 interface Row {
   signature: string;
   timestamp: number;
@@ -43,16 +60,10 @@ export function solTransfers(wallet: string, pages = 2): Promise<Fetched<{ trans
     let cursor: string | null = null;
     let more = false;
     for (let p = 0; p < pages; p++) {
-      await pace();
       const url = new URL(`${BASE}/${wallet}/transfers`);
       url.searchParams.set("limit", "100");
       if (cursor) url.searchParams.set("cursor", cursor);
-      let r: Response;
-      try {
-        r = await fetch(url, { headers: { "X-Api-Key": key }, signal: AbortSignal.timeout(15_000) });
-      } catch {
-        throw new SourceError("source_failed", "helius", "Helius could not be reached.");
-      }
+      const r = await send(() => fetch(url, { headers: { "X-Api-Key": key }, signal: AbortSignal.timeout(15_000) }));
       if (r.status === 429) throw new SourceError("rate_limited", "helius", "Helius’s limit was reached.", Number(r.headers.get("retry-after")) || 2, 429);
       if (!r.ok) throw new SourceError("source_failed", "helius", `Helius answered ${r.status}.`, null, r.status);
       const body = (await r.json()) as { data?: Row[]; pagination?: { hasMore?: boolean; nextCursor?: string | null } };
@@ -81,17 +92,7 @@ export function solTransfers(wallet: string, pages = 2): Promise<Fetched<{ trans
 async function post<T>(url: string, body: unknown): Promise<T> {
   const key = config().heliusKey;
   if (!key) throw new SourceError("not_configured", "helius", "HELIUS_API_KEY is not set on this server.");
-  const send = async () => {
-    await pace();
-    return fetch(`${url}${url.includes("?") ? "&" : "?"}api-key=${key}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(20_000) });
-  };
-  let r: Response;
-  try {
-    r = await send().catch(send); // One more try for a dropped connection.
-  } catch {
-    // The error itself can carry the address with the key in it, so it is never passed on.
-    throw new SourceError("source_failed", "helius", "Helius could not be reached.");
-  }
+  const r = await send(() => fetch(`${url}${url.includes("?") ? "&" : "?"}api-key=${key}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(20_000) }));
   if (r.status === 429) throw new SourceError("rate_limited", "helius", "Helius’s limit was reached.", Number(r.headers.get("retry-after")) || 2, 429);
   if (!r.ok) throw new SourceError("source_failed", "helius", `Helius answered ${r.status}.`, null, r.status);
   return (await r.json()) as T;
