@@ -118,7 +118,7 @@ export default function MethodPage() {
             <h3 id="h-cant">What Luminol can’t tell you</h3>
             <ul>
               <li><b>Who owns a wallet</b>Labels come from CoinGecko, and most wallets have none. Two wallets can belong to one person without any sign of it here.</li>
-              <li><b>Whether a person is behind a trade</b>Some addresses that buy and sell belong to an app’s own program and never sign for themselves. They count as wallets here when nothing marks them as a pool.</li>
+              <li><b>Whether a person is behind a trade</b>Some addresses trade through an app without signing each transaction. They count as wallets here.</li>
               <li><b>Why people traded</b>Every pattern here has an innocent explanation, and the finding names it.</li>
               <li><b>Whether a seller left</b>“No later buy seen” means exactly that. Their SOL may have moved to another wallet.</li>
             </ul>
