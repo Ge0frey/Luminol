@@ -45,6 +45,8 @@ Luminol reads Solana mainnet. It never asks for a wallet connection or a signatu
 - **Program accounts aren't treated as people.** Pool and vault addresses sit off the ed25519 curve, so they have no private key. Luminol tests for that with `@solana/addresses`, draws them as squares and doesn't follow money through them.
 
 ## Demo
+[Luminol on YouTube](https://youtu.be/j-udMIXwEH8): the finished case, a live token, its money graph and seller trail, then publishing a case.
+
 [The finished case on PHman](https://luminol.vercel.app/case/home) is a real investigation, made with Luminol on 15 December 2026:
 
 - **Five wallets made 218 of the last 300 trades**, or 72.7%. Only 13 wallets made all 300.
@@ -129,6 +131,8 @@ How raw rows become findings, and how the numbers were checked on-chain, is in [
 ## Quick links
 
 **Live app:** https://luminol.vercel.app
+
+**Demo video:** https://youtu.be/j-udMIXwEH8
 
 **A finished case, on PHman:** https://luminol.vercel.app/case/home
 
@@ -220,7 +224,7 @@ Built during Long Tail: Analytics, Data & Media with Coingecko Data (Superteam E
 | CoinGecko data at work | Eleven onchain endpoints drive the screens; a twelfth picks the sample every share and pattern is compared with | [How Coingecko API is used](#how-coingecko-api-is-used); `lib/sources/coingecko.ts` |
 | Execution | Address to published case, end to end in the live app; 71 unit tests | [What works](#what-works); `npm test` |
 | Solana integration | Transactions are the evidence, balance changes decide who traded, SOL transfers continue the trail | [How Solana is used](#how-solana-is-used); [On chain](#on-chain) |
-| Design and demo | The landing page draws a real finding, where one dot is one trade; findings read in plain or technical wording | [Live app](https://luminol.vercel.app); [Screenshots](#screenshots) |
+| Design and demo | The landing page draws a real finding, where one dot is one trade; findings read in plain or technical wording | [Demo video](https://youtu.be/j-udMIXwEH8); [Live app](https://luminol.vercel.app); [Screenshots](#screenshots) |
 | Original, accurate insight people would share | Says how common a finding is, gives its ordinary explanation, and was checked on-chain | [What a case proves](#what-a-case-proves); [docs/accuracy.md](docs/accuracy.md) |
 
 ## Tech stack
