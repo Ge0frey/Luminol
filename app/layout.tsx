@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Luminol",
-  description: "Follow money between Solana wallets and share the result as a case anyone can check.",
+  description: "See which wallets trade a Solana token, where the money goes, and share the breakdown as a link.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

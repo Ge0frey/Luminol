@@ -1,6 +1,6 @@
 # Luminol
 
-Follow money between Solana wallets, and share the result as a case others can check.
+Luminol is an investigation tool for Solana tokens. It shows you which wallets are trading a token and where the money goes, then turns what you find into a shareable link so that anyone can view the breakdown.
 
 Checking one token today means moving between an explorer, a holder list, a risk checker and a chart, and none of them shows where the money went next. Luminol starts from a token address, shows who trades it, draws who sent what to whom, and lets you publish any finding as a frozen page. A reader opens that page without an account and checks every claim through its transaction signatures.
 
