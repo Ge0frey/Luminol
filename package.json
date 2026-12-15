@@ -1,0 +1,39 @@
+{
+  "name": "luminol",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "key-usage": "tsx --env-file=.env scripts/key-usage.ts",
+    "baseline": "tsx --env-file=.env scripts/baseline.ts"
+  },
+  "dependencies": {
+    "@coingecko/coingecko-typescript": "9.1.1",
+    "@solana/addresses": "8.6.0",
+    "@vercel/blob": "2.9.0",
+    "@vercel/functions": "4.0.1",
+    "echarts": "6.1.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-force-graph-2d": "1.29.3"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "tsx": "4.23.16",
+    "typescript": "^5",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22.12 <23 || >=24"
+  }
+}

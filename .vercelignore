@@ -1,0 +1,9 @@
+# Never upload local secrets or build leftovers; Vercel injects its own environment variables.
+.env
+.env.*
+!.env.example
+node_modules
+.next
+coverage
+*.tsbuildinfo
+next-env.d.ts

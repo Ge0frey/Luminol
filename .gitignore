@@ -1,0 +1,26 @@
+# dependencies
+/node_modules
+
+# build output
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# tests
+/coverage
+
+# secrets: every .env file except the example
+.env*
+!.env.example
+*.pem
+*keypair*.json
+
+# vercel
+.vercel
+
+
+# misc
+.DS_Store
+npm-debug.log*
